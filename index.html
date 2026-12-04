@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>人题艺术网_原创艺术视频平台_人题艺术网官方网站</title>
+<meta name="description" content="人题艺术网官方网站，专注原创艺术影像与创作者内容生态，提供高清艺术视频、深度访谈与专题企划，是企业与创作者值得信赖的艺术内容平台。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232d2a3d'/%3E%3Cpath d='M18 46V18l14 12 14-12v28' fill='none' stroke='%23e8b86d' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#2b2838;
+  --ink-soft:#565165;
+  --paper:#f7f4ef;
+  --card:#fffdf9;
+  --accent:#c96b4a;
+  --accent-2:#e8b86d;
+  --deep:#3a3550;
+  --line:#e2dcd2;
+  --shadow:0 18px 40px -22px rgba(43,40,56,.35);
+  --radius:18px;
+  --sticky:104px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--sticky)}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+h1,h2,h3,h4{line-height:1.35;margin:0}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.22em;color:var(--accent);text-transform:uppercase;font-weight:700}
+/* ---------- 吸顶：公告条 + 页头 ---------- */
+.sticky-shell{position:sticky;top:0;z-index:90}
+.notice-bar{
+  background:var(--deep);color:#f3ecdf;font-size:.86rem;
+  display:flex;align-items:center;gap:.8rem;padding:.5rem 0;
+}
+.notice-bar .wrap{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.notice-tag{
+  background:var(--accent-2);color:#3a2c12;font-weight:700;
+  padding:.1rem .55rem;border-radius:999px;font-size:.74rem;letter-spacing:.08em;
+}
+.notice-bar a{border-bottom:1px dashed rgba(243,236,223,.5);}
+.site-header{
+  background:rgba(255,253,249,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  box-shadow:0 8px 24px -20px rgba(43,40,56,.5);
+}
+.header-inner{display:flex;align-items:center;gap:1.4rem;padding:.85rem 0}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.18rem;letter-spacing:.04em;white-space:nowrap}
+.logo-mark{width:36px;height:36px;border-radius:10px;background:var(--deep);display:grid;place-items:center;flex:0 0 auto}
+.logo-mark svg{width:20px;height:20px}
+.logo small{display:block;font-size:.66rem;font-weight:500;color:var(--ink-soft);letter-spacing:.14em}
+.nav{display:flex;gap:1.2rem;margin-left:auto;font-size:.94rem;font-weight:600;color:var(--ink-soft);flex-wrap:wrap}
+.nav a{padding:.25rem 0;border-bottom:2px solid transparent;transition:.2s}
+.nav a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.header-tools{display:flex;align-items:center;gap:.6rem}
+.search-box{display:flex;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:.28rem .3rem .28rem .9rem;transition:.2s}
+.search-box:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(201,107,74,.12)}
+.search-box input{border:0;background:transparent;outline:none;font-size:.88rem;width:150px;color:var(--ink)}
+.search-box button{border:0;background:var(--accent);color:#fff;border-radius:999px;padding:.35rem .8rem;font-size:.82rem;font-weight:700}
+.search-feedback{font-size:.8rem;color:var(--accent);min-height:1.1em;margin:.2rem 0 .6rem}
+.nav-toggle{display:none;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:.45rem .6rem;font-size:.9rem;font-weight:700}
+@media(max-width:900px){
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--card);flex-direction:column;gap:0;padding:.4rem 5vw 1rem;border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+  .nav.open{display:flex}
+  .nav a{padding:.7rem 0;border-bottom:1px solid var(--line)}
+  .nav-toggle{display:block}
+  .header-inner{position:relative;flex-wrap:wrap}
+  .search-box input{width:110px}
+}
+/* ---------- 首屏 6:4 ---------- */
+.hero{padding:3rem 0 2.4rem}
+.hero-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:2.6rem;align-items:center}
+.hero h1{font-size:clamp(2rem,4.4vw,3.4rem);letter-spacing:-.01em;margin:.6rem 0 1rem}
+.hero h1 span{color:var(--accent);position:relative}
+.hero-lead{font-size:1.02rem;color:var(--ink-soft);margin:0 0 1.1rem}
+.hero-actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.3rem}
+.btn{border:0;border-radius:999px;padding:.7rem 1.4rem;font-size:.92rem;font-weight:700;transition:.2s;display:inline-flex;align-items:center;gap:.4rem}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 12px 24px -14px rgba(201,107,74,.9)}
+.btn-primary:hover{transform:translateY(-2px);background:#b85c3c}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--ink);opacity:.85}
+.btn-ghost:hover{background:var(--ink);color:#fff}
+.hero-media{position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--shadow)}
+.hero-media figcaption{
+  position:absolute;left:.9rem;bottom:.9rem;background:rgba(43,40,56,.72);color:#fdf6ea;
+  padding:.35rem .8rem;border-radius:999px;font-size:.76rem;letter-spacing:.06em;
+}
+.stat-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin-top:1.6rem;border-top:1px solid var(--line);padding-top:1.2rem}
+.stat b{display:block;font-size:1.5rem;color:var(--deep);letter-spacing:-.02em}
+.stat span{font-size:.78rem;color:var(--ink-soft)}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}.hero{padding:2rem 0}}
+/* ---------- 通用区块 ---------- */
+section.block{padding:2.8rem 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:1.6rem;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(1.4rem,2.4vw,1.9rem)}
+.sec-head p{margin:.2rem 0 0;color:var(--ink-soft);font-size:.92rem;max-width:56ch}
+.link-more{font-size:.86rem;font-weight:700;color:var(--accent);border-bottom:2px solid var(--accent-2);padding-bottom:2px}
+/* 企业简介 / 解析 */
+.intro-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:2.2rem}
+.intro-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem 1.7rem;box-shadow:var(--shadow)}
+.intro-card h2{font-size:1.45rem;margin-bottom:.7rem}
+.intro-card p{font-size:.95rem;color:var(--ink-soft);margin:0 0 .9rem}
+.analysis h2{font-size:1.45rem;margin-bottom:.8rem}
+.analysis h3{font-size:1.08rem;margin:1.3rem 0 .45rem;color:var(--deep);display:flex;gap:.5rem;align-items:baseline}
+.analysis h3::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--accent);flex:0 0 auto;transform:translateY(-3px)}
+.analysis p{font-size:.95rem;color:var(--ink-soft);margin:0 0 .8rem}
+@media(max-width:860px){.intro-wrap{grid-template-columns:1fr}}
+/* ---------- 视频模块：一图多列表 ---------- */
+.feature-video{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:1.8rem;margin-bottom:1.8rem}
+.feature-cover{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.play-badge{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,rgba(43,40,56,0) 40%,rgba(43,40,56,.55));}
+.play-badge i{width:58px;height:58px;border-radius:50%;background:rgba(255,253,249,.92);display:grid;place-items:center;font-style:normal;color:var(--accent);font-size:1.1rem;box-shadow:0 10px 20px -10px rgba(0,0,0,.5)}
+.feature-info h3{font-size:1.25rem;margin-bottom:.5rem}
+.feature-info p{font-size:.92rem;color:var(--ink-soft);margin:0 0 .8rem}
+.tag-row{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.8rem}
+.tag{font-size:.74rem;background:rgba(201,107,74,.1);color:var(--accent);border:1px solid rgba(201,107,74,.25);padding:.14rem .6rem;border-radius:999px;font-weight:600}
+.meta-line{display:flex;gap:1rem;flex-wrap:wrap;font-size:.8rem;color:var(--ink-soft);margin-bottom:.9rem}
+.act-row{display:flex;gap:.5rem;flex-wrap:wrap}
+.act{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.34rem .85rem;font-size:.8rem;font-weight:600;color:var(--ink-soft);display:inline-flex;gap:.3rem;align-items:center;transition:.18s}
+.act:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+.act.on{background:rgba(201,107,74,.12);border-color:var(--accent);color:var(--accent)}
+.video-list{display:grid;gap:.9rem}
+.video-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem;transition:.2s}
+.video-item:hover{box-shadow:var(--shadow);transform:translateY(-2px);border-color:rgba(201,107,74,.35)}
+.video-item h3{font-size:1rem;margin-bottom:.25rem}
+.video-item p{margin:0 0 .4rem;font-size:.84rem;color:var(--ink-soft)}
+.video-item .meta-line{margin:0}
+.video-no{font-size:1.5rem;font-weight:800;color:var(--line);letter-spacing:-.03em}
+@media(max-width:820px){.feature-video{grid-template-columns:1fr}.video-item{grid-template-columns:1fr}.video-no{display:none}}
+/* ---------- 专题 ---------- */
+.topic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
+.topic-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem 1.4rem;display:flex;flex-direction:column;gap:.6rem;transition:.2s}
+.topic-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.topic-card h3{font-size:1.08rem}
+.topic-card p{margin:0;font-size:.86rem;color:var(--ink-soft)}
+.topic-state{font-size:.72rem;font-weight:700;letter-spacing:.06em;color:#2f7b62;background:rgba(47,123,98,.1);border-radius:999px;padding:.12rem .6rem;align-self:flex-start}
+.topic-state.done{color:#7a6a9c;background:rgba(122,106,156,.12)}
+.topic-items{list-style:none;margin:.3rem 0 0;padding:0;display:grid;gap:.4rem}
+.topic-items li{font-size:.85rem;color:var(--ink-soft);padding-left:1rem;position:relative}
+.topic-items li::before{content:"›";position:absolute;left:0;color:var(--accent-2);font-weight:800}
+@media(max-width:900px){.topic-grid{grid-template-columns:1fr}}
+/* ---------- 作者：双列简介 ---------- */
+.author-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}
+.author-card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1rem;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem 1.3rem;transition:.2s;cursor:pointer}
+.author-card:hover{border-color:rgba(201,107,74,.4);box-shadow:var(--shadow)}
+.avatar{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fffdf9;font-weight:800;font-size:1.15rem;flex:0 0 auto}
+.author-card h3{font-size:1rem;display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+.author-field{font-size:.74rem;color:var(--accent);border:1px solid rgba(201,107,74,.3);border-radius:999px;padding:.05rem .5rem;font-weight:600}
+.author-card p{margin:.35rem 0 0;font-size:.85rem;color:var(--ink-soft)}
+.author-data{font-size:.76rem;color:var(--ink-soft);margin-top:.4rem;display:flex;gap:.9rem;flex-wrap:wrap}
+@media(max-width:820px){.author-grid{grid-template-columns:1fr}}
+/* ---------- 短评列表 ---------- */
+.comment-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.comment{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem}
+.comment.top{grid-column:1 / -1;border-left:4px solid var(--accent)}
+.comment-head{display:flex;align-items:center;gap:.6rem;margin-bottom:.4rem}
+.comment-head b{font-size:.9rem}
+.comment-head span{font-size:.74rem;color:var(--ink-soft)}
+.comment p{margin:0;font-size:.88rem;color:var(--ink-soft)}
+.comment-foot{font-size:.75rem;color:var(--accent);margin-top:.55rem;font-weight:600}
+@media(max-width:820px){.comment-list{grid-template-columns:1fr}}
+/* ---------- 动态 / FAQ / 合作 ---------- */
+.two-col{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2rem}
+.news-list{list-style:none;margin:0;padding:0;display:grid;gap:.85rem}
+.news-list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.9rem;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem}
+.news-date{font-size:.76rem;font-weight:700;color:var(--accent);white-space:nowrap;letter-spacing:.02em}
+.news-list h3{font-size:.94rem;margin-bottom:.15rem}
+.news-list p{margin:0;font-size:.82rem;color:var(--ink-soft)}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;margin-bottom:.6rem}
+details summary{cursor:pointer;font-weight:700;font-size:.92rem;list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";color:var(--accent);font-size:1.1rem;font-weight:800}
+details[open] summary::after{content:"–"}
+details p{margin:.6rem 0 0;font-size:.86rem;color:var(--ink-soft)}
+.faq-mini{font-size:.8rem;color:var(--ink-soft);margin-top:1rem}
+.partner-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem;margin-top:1rem}
+.partner{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:.9rem .7rem;text-align:center;font-size:.82rem;font-weight:700;color:var(--deep);letter-spacing:.04em}
+@media(max-width:900px){.two-col{grid-template-columns:1fr}.partner-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* ---------- 页脚 ---------- */
+footer.site-footer{background:var(--deep);color:#e9e3d7;margin-top:2.6rem;padding:2.6rem 0 1.6rem}
+.footer-grid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:2rem}
+.footer-grid h3{font-size:.95rem;margin-bottom:.7rem;color:#fff}
+.footer-grid p,.footer-grid li{font-size:.84rem;color:#c4bccb}
+.footer-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+.footer-bottom{border-top:1px solid rgba(233,227,215,.18);margin-top:1.8rem;padding-top:1rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.78rem;color:#a99fb3}
+@media(max-width:820px){.footer-grid{grid-template-columns:1fr}}
+/* ---------- 浮动按钮与弹层 ---------- */
+.to-top{position:fixed;right:1.2rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:1.1rem;box-shadow:var(--shadow);display:grid;place-items:center;opacity:0;pointer-events:none;transition:.25s;z-index:80}
+.to-top.show{opacity:1;pointer-events:auto}
+.toast{position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);background:var(--deep);color:#fff;padding:.6rem 1.2rem;border-radius:999px;font-size:.85rem;opacity:0;pointer-events:none;transition:.25s;z-index:120}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;background:rgba(43,40,56,.55);display:none;place-items:center;padding:1.2rem;z-index:130}
+.modal.open{display:grid}
+.modal-panel{background:var(--card);border-radius:20px;max-width:520px;width:100%;padding:1.6rem 1.7rem;box-shadow:0 30px 70px -30px rgba(0,0,0,.6);max-height:86vh;overflow:auto}
+.modal-panel h3{font-size:1.15rem;margin-bottom:.6rem}
+.modal-panel p,.modal-panel li{font-size:.88rem;color:var(--ink-soft)}
+.modal-panel .btn{margin-top:1rem}
+.modal-close{float:right;border:0;background:var(--paper);border-radius:50%;width:32px;height:32px;font-size:1rem;color:var(--ink-soft)}
+.hidden-result{font-size:.85rem;color:var(--ink-soft);padding:.6rem 0}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="sticky-shell">
+  <div class="notice-bar">
+    <div class="wrap">
+      <span class="notice-tag">官方发布</span>
+      <span>新增「城市褶皱·手作影像」专题 3 条，第四届人题艺术影像征集已开放<a href="#topics">报名</a>通道。</span>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="#top" aria-label="人题艺术网首页">
+        <span class="logo-mark">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 50V14l18 15 18-15v36" fill="none" stroke="#e8b86d" stroke-width="5" stroke-linejoin="round"/></svg>
+        </span>
+        <span>人题艺术网<small>RENTI ART · 官方视频平台</small></span>
+      </a>
+      <nav class="nav" id="mainNav" aria-label="主导航">
+        <a href="#intro">关于品牌</a>
+        <a href="#videos">精品视频</a>
+        <a href="#topics">专题企划</a>
+        <a href="#authors">创作者</a>
+        <a href="#reviews">社区口碑</a>
+        <a href="#faq">帮助中心</a>
+      </nav>
+      <div class="header-tools">
+        <form class="search-box" id="searchForm" role="search">
+          <input type="search" id="searchInput" placeholder="搜索艺术影像" aria-label="搜索艺术影像内容">
+          <button type="submit">搜索</button>
+        </form>
+        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单</button>
+      </div>
+    </div>
+  </header>
+</div>
+
+<main id="top">
+
+  <!-- 首屏 -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">人题艺术网 · 官方网站</p>
+        <h1>人题艺术网：把<span>人</span>与题，拍成可被反复观看的影像</h1>
+        <p class="hero-lead">人题艺术网是专注原创艺术影像的企业级视频平台，为创作者提供高清发布、专题企划与内容生态支持，让每一次真实的表达都被认真对待。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#videos">观看精品内容</a>
+          <a class="btn btn-ghost" href="#authors">认识创作者</a>
+          <button class="btn btn-ghost" id="submitBtn" type="button">作品投稿</button>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><b data-count="8600">8600+</b><span>原创高清影像在库</span></div>
+          <div class="stat"><b data-count="420">420+</b><span>签约创作者与工作室</span></div>
+          <div class="stat"><b data-count="19">19</b><span>持续运营的专题企划</span></div>
+        </div>
+      </div>
+      <figure class="hero-media">
+        <svg viewBox="0 0 640 760" width="100%" role="img" aria-label="人题艺术网首屏主视觉：暖色展厅里悬挂的三幅人物主题画作与侧光">
+          <defs>
+            <linearGradient id="heroSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#3a3550"/>
+              <stop offset="1" stop-color="#1f1c2b"/>
+            </linearGradient>
+            <linearGradient id="heroLight" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#e8b86d" stop-opacity=".85"/>
+              <stop offset="1" stop-color="#c96b4a" stop-opacity=".2"/>
+            </linearGradient>
+          </defs>
+          <rect width="640" height="760" fill="url(#heroSky)"/>
+          <path d="M0 640 Q160 560 320 620 T640 600 V760 H0 Z" fill="#2b2838"/>
+          <rect x="70" y="170" width="150" height="210" rx="6" fill="#f7f4ef" opacity=".92"/>
+          <rect x="86" y="186" width="118" height="178" fill="#c96b4a" opacity=".7"/>
+          <circle cx="145" cy="258" r="34" fill="#e8b86d"/>
+          <rect x="250" y="130" width="150" height="250" rx="6" fill="#f7f4ef" opacity=".95"/>
+          <rect x="266" y="146" width="118" height="218" fill="#3a3550"/>
+          <path d="M266 300 L330 214 L384 300 Z" fill="#e8b86d" opacity=".85"/>
+          <rect x="430" y="190" width="140" height="190" rx="6" fill="#f7f4ef" opacity=".9"/>
+          <rect x="446" y="206" width="108" height="158" fill="#7a6a9c"/>
+          <path d="M446 330 Q500 260 554 330" stroke="#f7f4ef" stroke-width="6" fill="none"/>
+          <path d="M0 0 L640 0 L640 300 L0 190 Z" fill="url(#heroLight)" opacity=".28"/>
+          <rect x="0" y="688" width="640" height="72" fill="#141220"/>
+        </svg>
+        <figcaption>人题艺术网 · 影像展厅计划 · 官方原创</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 企业简介 + 关键词解析 -->
+  <section class="block" id="intro">
+    <div class="wrap intro-wrap">
+      <div class="intro-card">
+        <p class="eyebrow">关于人题艺术网</p>
+        <h2>一家把“人”放回题目里的艺术影像企业</h2>
+        <p>人题艺术网是一家深耕艺术影像垂直领域的内容企业，官方网站长期提供原创高清影像、创作者访谈与专题企划。我们坚持以“人”作为叙事的起点：一位手艺人的日常、一段县城戏台的黄昏、一间小工作室的十年，都是值得被完整拍下的题目。</p>
+        <p>平台为企业与创作者搭建从拍摄、上传、审核到分发的一体化内容生态，提供专业的技术支持与品质把控，用持续运营的耐心，陪伴每一个认真创作的人成长。</p>
+        <p class="faq-mini">企业愿景：让真实、温暖且有力量的影像，成为公共文化记忆的一部分。</p>
+      </div>
+      <div class="analysis">
+        <h2>人题艺术网关键词解析：为什么“人题”值得被认真对待</h2>
+        <h3>一、“人题”不是选题，而是立场</h3>
+        <p>在人题艺术网的编辑体系里，“人题”从来不只是给视频起一个标题的工作，而是一套判断标准。我们把任何一个题材都先还原成人：谁在经历、谁在记录、谁在观看。比如《夜班之后》这条作品，拍的是凌晨四点收摊的早点铺老板，但真正的题目是他如何与二十年不变的作息相处。平台要求每个选题会都要回答三个问题——人物是否具体、冲突是否真实、结尾是否留有余地。这三道门槛让人题艺术网的原创内容在同行中呈现出更稳定的品质感，也让创作者愿意把还不成熟的想法先拿回来打磨，而不是急着上传。</p>
+        <h3>二、从上传到分发，一条可追溯的内容链路</h3>
+        <p>人题艺术网把视频生产拆成可追溯的环节：创作简报、拍摄脚本、素材回传、剪辑版本、审核记录、上线参数。创作者在后台可以清楚看到作品每一步的状态与修改意见，企业合作方也能在同一套系统中查阅授权与使用期限。我们坚持正版授权与高清交付，所有正式发布的内容都保留原始素材的备份与署名信息。对创作者来说，这意味着一次认真的拍摄不会被平台随意裁切；对品牌方来说，这意味着拿到的不只是一条视频，而是一份可以长期引用的内容资产。</p>
+        <h3>三、社区如何让艺术影像不被看见一次就消失</h3>
+        <p>艺术影像的困境往往不是没人拍，而是拍完之后无人接住。人题艺术网的社区板块围绕作品本身设计：短评、逐场景笔记、拍摄地标注、器材与后期分享。我们不追求热搜式的爆发，而是鼓励同一部作品在不同时间被反复讨论。平台每季度举办一次影像征集与观众投票，把选题权部分交给社区；每年整理一次年度观察，把散落在评论里的洞见沉淀成可检索的档案。这种持续运营的机制，让一部作品在被看完之后，仍然可以继续生长，也让参与其中的人获得真实的陪伴感。</p>
+        <h3>四、企业责任与行业观察</h3>
+        <p>作为一家面向公众的艺术影像平台，人题艺术网对影像伦理保持敬畏：涉及未成年人、私人空间与在地文化的题材，都需要额外的授权与说明。我们也持续在行业观察栏目中讨论拍摄成本、版权边界与创作者收入结构，希望把个体经验整理成可共享的知识。我们相信，只有把责任写进流程，创新才不是一次性的冒进，艺术影像的多元与包容才有真实的落点。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 视频内容 -->
+  <section class="block" id="videos">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">精选视频</p>
+          <h2>本周人题艺术网精品内容推荐</h2>
+          <p>从重点封面到文字索引，每条内容都保留作者、数据与互动入口，方便你先判断，再点开。</p>
+        </div>
+        <a class="link-more" href="#topics">查看全部专题</a>
+      </div>
+
+      <div class="feature-video">
+        <figure class="feature-cover">
+          <svg viewBox="0 0 640 360" width="100%" role="img" aria-label="重点视频《夜班之后》封面：凌晨街道上一间亮着灯的早点铺与蒸汽">
+            <defs>
+              <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#1f2430"/><stop offset="1" stop-color="#3a3550"/>
+              </linearGradient>
+            </defs>
+            <rect width="640" height="360" fill="url(#night)"/>
+            <rect x="0" y="250" width="640" height="110" fill="#262c3a"/>
+            <rect x="180" y="120" width="280" height="140" rx="4" fill="#e8b86d" opacity=".28"/>
+            <rect x="200" y="140" width="90" height="100" fill="#e8b86d"/>
+            <rect x="350" y="140" width="90" height="100" fill="#c96b4a" opacity=".8"/>
+            <circle cx="245" cy="190" r="20" fill="#2b2838" opacity=".6"/>
+            <circle cx="395" cy="190" r="20" fill="#2b2838" opacity=".6"/>
+            <path d="M220 120 Q250 80 285 120 M370 120 Q400 76 435 120" stroke="#f7f4ef" stroke-width="5" fill="none" opacity=".5"/>
+            <rect x="0" y="320" width="640" height="40" fill="#141220"/>
+          </svg>
+          <div class="play-badge"><i>▶</i></div>
+        </figure>
+        <div class="feature-info">
+          <div class="tag-row"><span class="tag">人物纪录</span><span class="tag">城市探索</span><span class="tag">高清</span></div>
+          <h3>夜班之后：一间早点铺的二十年作息</h3>
+          <p>人题艺术网年度重点作品。镜头跟着凌晨三点的和面声走进老城区，用一天的时间记录一对夫妻与一条街道的相互供养。没有旁白，只有蒸汽、收银机的响动和收摊后的一杯茶。</p>
+          <div class="meta-line"><span>作者：林知野</span><span>时长 24:16</span><span>播放 12.4 万</span></div>
+          <div class="act-row">
+            <button class="act like-btn" type="button" data-like="1240">♥ <span>1240</span></button>
+            <button class="act fav-btn" type="button" data-fav="312">☆ 收藏 <span>312</span></button>
+            <button class="act copy-btn" type="button" data-link="夜班之后">复制链接</button>
+            <button class="act share-btn" type="button">分享</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="video-list" id="videoList">
+        <article class="video-item" data-key="陶 手作 手艺">
+          <div>
+            <h3>手作课：一只陶碗的七十二道工序</h3>
+            <p>在龙泉一间只有两个人的工作室里，从揉泥到开窑，记录手艺人的耐心与失败率。</p>
+            <div class="meta-line"><span class="tag">手作DIY</span><span>作者：陶山青</span><span>播放 8.9 万</span><span>点赞 942</span></div>
+          </div>
+          <span class="video-no">01</span>
+        </article>
+        <article class="video-item" data-key="访谈 行业 商业">
+          <div>
+            <h3>访谈摘录：独立影像创作者如何养活自己</h3>
+            <p>三位创作者谈接单、授权与自我克制，讨论艺术影像在商业环境中的真实边界。</p>
+            <div class="meta-line"><span class="tag">人物访谈</span><span>作者：周砚</span><span>播放 6.2 万</span><span>点赞 781</span></div>
+          </div>
+          <span class="video-no">02</span>
+        </article>
+        <article class="video-item" data-key="城市 在地文化 旅行">
+          <div>
+            <h3>城市褶皱：县城戏台散场后的三十分钟</h3>
+            <p>不拍演出，只拍散场。观众离席后的椅子、后台的镜子与卸妆水，构成另一种地方记忆。</p>
+            <div class="meta-line"><span class="tag">在地文化</span><span>作者：沈屿</span><span>播放 5.4 万</span><span>点赞 663</span></div>
+          </div>
+          <span class="video-no">03</span>
+        </article>
+        <article class="video-item" data-key="教程 剪辑 创作幕后">
+          <div>
+            <h3>剪辑思路：把三小时的素材压成四分钟</h3>
+            <p>人题艺术网幕后栏目，拆解一次真实剪辑的结构选择，包括取舍理由与失败版本对照。</p>
+            <div class="meta-line"><span class="tag">创作幕后</span><span>作者：何叙</span><span>播放 4.7 万</span><span>点赞 519</span></div>
+          </div>
+          <span class="video-no">04</span>
+        </article>
+        <article class="video-item" data-key="治愈 生活方式 家庭">
+          <div>
+            <h3>厨房里的两小时：一位母亲的三餐笔记</h3>
+            <p>没有剧本的家庭影像，记录一日三餐的准备过程与母女之间那些不必说完的话。</p>
+            <div class="meta-line"><span class="tag">治愈影像</span><span>作者：许愿宁</span><span>播放 3.8 万</span><span>点赞 448</span></div>
+          </div>
+          <span class="video-no">05</span>
+        </article>
+      </div>
+      <div class="hidden-result" id="searchResult" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- 专题企划 -->
+  <section class="block" id="topics">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">专题企划</p>
+          <h2>人题艺术网正在进行的三个原创企划</h2>
+          <p>每个专题由平台编辑部与创作者共同策划，标注更新状态，持续运营。</p>
+        </div>
+      </div>
+      <div class="topic-grid">
+        <article class="topic-card">
+          <span class="topic-state">更新中 · 第 7 期</span>
+          <h3>城市褶皱</h3>
+          <p>把镜头对准城市不被介绍的部分：后巷、天桥下、县城的旧车站。已完成 7 期，覆盖 5 座城市。</p>
+          <ul class="topic-items">
+            <li>县城戏台散场后的三十分钟</li>
+            <li>菜市场闭市前最后一批顾客</li>
+            <li>夜班公交司机的固定路线</li>
+          </ul>
+        </article>
+        <article class="topic-card">
+          <span class="topic-state">开放报名 · 第四届</span>
+          <h3>人题影像征集</h3>
+          <p>面向创作者公开征集真实人物题材短片，入选作品由平台提供后期支持与高清分发，并进行观众投票。</p>
+          <ul class="topic-items">
+            <li>报名时间：2026年12月1日至12月30日</li>
+            <li>参赛要求：5–25 分钟，原创正版</li>
+            <li>奖励：年度展映与创作者签约机会</li>
+          </ul>
+        </article>
+        <article class="topic-card">
+          <span class="topic-state done">已完结 · 共 5 集</span>
+          <h3>手作的慢速</h3>
+          <p>记录仍在坚持小批量手工的人：陶、竹、纸、漆与银。以工序为章节，不加快进。</p>
+          <ul class="topic-items">
+            <li>一只陶碗的七十二道工序</li>
+            <li>竹篾与手：一个夏天的篮子</li>
+            <li>漆器打磨的十五个夜晚</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 创作者矩阵 -->
+  <section class="block" id="authors">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">创作者矩阵</p>
+          <h2>与人与题合作的人题艺术网创作者</h2>
+          <p>点击任意一位作者，可查看其擅长领域与在人题艺术网的创作主张。</p>
+        </div>
+      </div>
+      <div class="author-grid" id="authorGrid">
+        <article class="author-card" tabindex="0" data-author="林知野|人物纪录与城市观察，代表作《夜班之后》。相信慢拍的力量，习惯在同一地点反复出现一个月再开机。|86|124000">
+          <span class="avatar" style="background:#c96b4a">林</span>
+          <div>
+            <h3>林知野 <span class="author-field">人物纪录</span></h3>
+            <p>习惯用一个月的时间在同一地点反复出现，等被拍摄者忘记镜头。作品节奏克制，善于在一句话里留下足够长的空白，让日常自己说话。</p>
+            <div class="author-data"><span>作品 86</span><span>粉丝 12.4 万</span></div>
+          </div>
+        </article>
+        <article class="author-card" tabindex="0" data-author="陶山青|手作与工艺记录，代表作《一只陶碗的七十二道工序》。|54|68000">
+          <span class="avatar" style="background:#7a6a9c">陶</span>
+          <div>
+            <h3>陶山青 <span class="author-field">手作工艺</span></h3>
+            <p>出身龙泉瓷厂家属院，拍手艺人不美化也不神化，保留失败率与成本账。人题艺术网手作类内容的主要合作创作者，内容生产周期长但复看率很高。</p>
+            <div class="author-data"><span>作品 54</span><span>粉丝 6.8 万</span></div>
+          </div>
+        </article>
+        <article class="author-card" tabindex="0" data-author="周砚|人物访谈与行业观察，主持《创作者如何养活自己》系列。|63|91000">
+          <span class="avatar" style="background:#3a3550">周</span>
+          <div>
+            <h3>周砚 <span class="author-field">人物访谈</span></h3>
+            <p>前媒体人，提问直接但少下判断。擅长把访谈剪成对话节奏，让受访者的停顿与犹豫也留下来。长期关注艺术影像创作者的收入结构与版权议题。</p>
+            <div class="author-data"><span>作品 63</span><span>粉丝 9.1 万</span></div>
+          </div>
+        </article>
+        <article class="author-card" tabindex="0" data-author="许愿宁|治愈影像与家庭记录，代表作《厨房里的两小时》。|41|53000">
+          <span class="avatar" style="background:#2f7b62">许</span>
+          <div>
+            <h3>许愿宁 <span class="author-field">治愈影像</span></h3>
+            <p>用家庭影像表达情感，但不把生活拍成广告。她的作品常常只有厨房与阳台两个场景，却能让人想起自己的母亲与那些没有说完的晚饭。</p>
+            <div class="author-data"><span>作品 41</span><span>粉丝 5.3 万</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 用户评价 -->
+  <section class="block" id="reviews">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">社区口碑</p>
+          <h2>观众在人题艺术网留下的短评</h2>
+          <p>来自不同作品的真实反馈，长短不一，期待你在社区继续补上自己的那一条。</p>
+        </div>
+        <button class="act" id="writeComment" type="button">写一条短评</button>
+      </div>
+      <div class="comment-list">
+        <div class="comment top">
+          <div class="comment-head"><b>程一白</b><span>《夜班之后》· 12月1日</span></div>
+          <p>看完之后沉默了很久。以前每天路过这样的铺子，从没想过和面声背后是一整条街的作息。人题艺术网把这种“不起眼”拍得很郑重，这是我最喜欢这个平台的地方。</p>
+          <div class="comment-foot">有用 128</div>
+        </div>
+        <div class="comment">
+          <div class="comment-head"><b>木小满</b><span>《一只陶碗的七十二道工序》</span></div>
+          <p>第一次见到有人把失败品也剪进去，反而更可信。</p>
+          <div class="comment-foot">有用 46</div>
+        </div>
+        <div class="comment">
+          <div class="comment-head"><b>江海生</b><span>专题「城市褶皱」</span></div>
+          <p>更新速度不算快，但每一期都值得等。希望多拍一点北方城市。</p>
+          <div class="comment-foot">有用 33</div>
+        </div>
+        <div class="comment">
+          <div class="comment-head"><b>阮青禾</b><span>《创作者如何养活自己》</span></div>
+          <p>访谈里那段关于报价的讨论，比我上过的任何课都实在。</p>
+          <div class="comment-foot">有用 57</div>
+        </div>
+        <div class="comment">
+          <div class="comment-head"><b>苏木</b><span>人题艺术网使用者</span></div>
+          <p>画质稳定，加载也快。投稿后台的审核意见写得很细，不是模板回复，这点很难得。</p>
+          <div class="comment-foot">有用 24</div>
+        </div>
+        <div class="comment">
+          <div class="comment-head"><b>柳迟</b><span>《厨房里的两小时》</span></div>
+          <p>没有煽情，也没打算让我哭，但我确实哭了。</p>
+          <div class="comment-foot">有用 88</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 动态 + FAQ + 合作 -->
+  <section class="block" id="faq">
+    <div class="wrap two-col">
+      <div>
+        <p class="eyebrow">企业动态</p>
+        <h2>人题艺术网近期官方发布</h2>
+        <ul class="news-list">
+          <li><span class="news-date">2026.12.01</span><div><h3>第四届人题影像征集开放报名</h3><p>本届主题为“附近”，鼓励创作者拍摄自己生活半径三公里内的人物与故事。</p></div></li>
+          <li><span class="news-date">2026.11.24</span><div><h3>专题「城市褶皱」第七期上线</h3><p>本期拍摄地被选在一座北方县城的旧车站，作品已进入高清分发环节。</p></div></li>
+          <li><span class="news-date">2026.11.10</span><div><h3>平台上线逐场景笔记功能</h3><p>观众可在时间轴关键帧处留下笔记，优秀笔记将由编辑整理进作品档案。</p></div></li>
+          <li><span class="news-date">2026.10.28</span><div><h3>与三家地方美术馆达成内容合作</h3><p>未来一年将共同出品在地文化影像，并开放部分馆藏资料用于创作。</p></div></li>
+        </ul>
+
+        <div class="partner-row">
+          <div class="partner">东岸美术馆</div>
+          <div class="partner">慢山影像基金</div>
+          <div class="partner">青砖书局</div>
+          <div class="partner">县记文创</div>
+        </div>
+      </div>
+
+      <div>
+        <p class="eyebrow">帮助中心</p>
+        <h2>关于人题艺术网的常见问题</h2>
+        <details open>
+          <summary>如何向人题艺术网投稿？</summary>
+          <p>点击页面中的“作品投稿”，填写创作者信息与作品说明，上传成片与素材备份链接。编辑团队会在五个工作日内反馈初审意见。</p>
+        </details>
+        <details>
+          <summary>平台对作品画质有要求吗？</summary>
+          <p>建议提供 1080P 及以上分辨率、码率不低于 12Mbps 的成片。平台支持高清分发，并对正式上线作品进行抽帧质检。</p>
+        </details>
+        <details>
+          <summary>作品版权归谁所有？</summary>
+          <p>版权始终归创作者所有。平台仅获得在自有渠道展示与推广的授权，任何商业用途都会单独签署授权说明。</p>
+        </details>
+        <details>
+          <summary>影像征集如何评选？</summary>
+          <p>由编辑部初选、创作者互评与观众投票三部分构成。投票环节开放给所有注册用户，结果会在专题页公示。</p>
+        </details>
+        <details>
+          <summary>可以下载作品用作教学吗？</summary>
+          <p>请在作品页发起申请，注明用途与范围。教学等非商业用途在获得作者同意后可下载高清版本。</p>
+        </details>
+        <details>
+          <summary>如何申请成为签约创作者？</summary>
+          <p>在平台持续发布三部以上原创作品并通过审核后，可在个人中心提交签约申请，我们将安排一次线上沟通。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>人题艺术网</h3>
+        <p>官方网站 · 原创艺术影像与创作者内容生态平台。我们相信真实、温暖且有力量的影像，值得被持续记录与被认真观看。</p>
+        <p>企业主体：人题艺术文化传播有限公司<br>备案号：浙ICP备2026018842号-1</p>
+      </div>
+      <div>
+        <h3>内容导航</h3>
+        <ul>
+          <li><a href="#videos">精品视频</a></li>
+          <li><a href="#topics">专题企划</a></li>
+          <li><a href="#authors">创作者矩阵</a></li>
+          <li><a href="#reviews">社区口碑</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系与合作</h3>
+        <ul>
+          <li>商务合作：brand@renti-art.example</li>
+          <li>投稿咨询：submit@renti-art.example</li>
+          <li>工作时间：周一至周五 10:00–19:00</li>
+          <li><button class="act" id="footerSubmit" type="button">作品投稿</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 人题艺术网 版权所有 · 持续运营中</span>
+      <span>原创 · 正版 · 高清 · 值得信赖</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-panel">
+    <button class="modal-close" id="modalClose" type="button" aria-label="关闭">×</button>
+    <h3 id="modalTitle">提示</h3>
+    <div id="modalBody"></div>
+    <button class="btn btn-primary" id="modalOk" type="button">我知道了</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var toast=document.getElementById('toast');
+  var toastTimer=null;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  var modal=document.getElementById('modal');
+  var modalTitle=document.getElementById('modalTitle');
+  var modalBody=document.getElementById('modalBody');
+  function openModal(title,html){
+    modalTitle.textContent=title;
+    modalBody.innerHTML=html;
+    modal.classList.add('open');
+  }
+  function closeModal(){modal.classList.remove('open');}
+  document.getElementById('modalClose').addEventListener('click',closeModal);
+  document.getElementById('modalOk').addEventListener('click',closeModal);
+  modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
+
+  // 移动端导航
+  var navToggle=document.getElementById('navToggle');
+  var mainNav=document.getElementById('mainNav');
+  navToggle.addEventListener('click',function(){
+    var open=mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+    navToggle.textContent=open?'收起':'菜单';
+  });
+  mainNav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&window.innerWidth<=900){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent='菜单';
+    }
+  });
+
+  // 搜索反馈
+  var searchForm=document.getElementById('searchForm');
+  var searchInput=document.getElementById('searchInput');
+  var searchResult=document.getElementById('searchResult');
+  var items=Array.prototype.slice.call(document.querySelectorAll('#videoList .video-item'));
+  searchForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    var q=searchInput.value.trim();
+    if(!q){
+      searchResult.textContent='请输入关键词，例如“手作”“访谈”“城市”。';
+      items.forEach(function(it){it.style.display='';});
+      return;
+    }
+    var hit=0;
+    items.forEach(function(it){
+      var text=it.textContent+' '+(it.getAttribute('data-key')||'');
+      var match=text.indexOf(q)>-1;
+      it.style.display=match?'':'none';
+      if(match)hit++;
+    });
+    searchResult.textContent=hit>0
+      ? '为人题艺术网找到 '+hit+' 条与“'+q+'”相关的内容，已为你筛选。'
+      : '暂时没有与“'+q+'”完全匹配的内容，可尝试“记录”“创作幕后”等关键词。';
+  });
+
+  // 点赞 / 收藏
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    var base=parseInt(btn.getAttribute('data-like'),10)||0;
+    var span=btn.querySelector('span');
+    var on=false;
+    btn.addEventListener('click',function(){
+      on=!on;
+      btn.classList.toggle('on',on);
+      span.textContent=on?base+1:base;
+    });
+  });
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    var base=parseInt(btn.getAttribute('data-fav'),10)||0;
+    var span=btn.querySelector('span');
+    var on=false;
+    btn.addEventListener('click',function(){
+      on=!on;
+      btn.classList.toggle('on',on);
+      btn.innerHTML=(on?'★ 已收藏 ':'☆ 收藏 ')+'<span>'+(on?base+1:base)+'</span>';
+      showToast(on?'已加入你的收藏夹':'已取消收藏');
+    });
+  });
+
+  // 复制链接
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var name=btn.getAttribute('data-link')||'人题艺术网内容';
+      var text='人题艺术网 · '+name+'（官方页面分享）';
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){
+          showToast('链接已复制，可分享给朋友');
+        }).catch(function(){showToast('复制失败，请手动选择分享');});
+      }else{
+        showToast('当前环境不支持自动复制，请手动分享');
+      }
+    });
+  });
+
+  // 分享
+  document.querySelectorAll('.share-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      openModal('分享这条内容','<p>选择你想分享的平台，或直接复制作品链接告知朋友：</p><p>微信 · 微博 · QQ · 小红书 · 邮件</p><p>人题艺术网提醒：转载与二次使用请保留作者署名并遵守授权说明。</p>');
+    });
+  });
+
+  // 作者弹窗
+  document.querySelectorAll('.author-card').forEach(function(card){
+    function show(){
+      var parts=(card.getAttribute('data-author')||'').split('|');
+      openModal('创作者档案 · '+(parts[0]||''),
+        '<p>'+(parts[1]||'')+'</p><p>作品数：'+(parts[2]||'')+' ｜ 粉丝：'+(parts[3]||'')+'</p><p>该创作者已入驻人题艺术网，作品均为原创正版内容，可在创作者矩阵中持续关注其更新。</p>');
+    }
+    card.addEventListener('click',show);
+    card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show();}});
+  });
+
+  // 投稿弹窗
+  function submitModal(){
+    openModal('人题艺术网作品投稿',
+      '<p>投稿前请确认：作品为你本人原创，拥有完整授权，时长与画质符合平台要求。</p><ul><li>上传成片（1080P 及以上）</li><li>附 200 字以内作品说明</li><li>填写联系邮箱与拍摄地</li></ul><p>编辑团队将在五个工作日内给予初审反馈。</p>');
+  }
+  document.getElementById('submitBtn').addEventListener('click',submitModal);
+  document.getElementById('footerSubmit').addEventListener('click',submitModal);
+
+  // 写短评
+  document.getElementById('writeComment').addEventListener('click',function(){
+    openModal('写一条短评','<p>请围绕作品本身，写下你的观看感受或具体细节。人题艺术网鼓励真实、克制的表达。</p><p>提交后短评将进入审核，通过后展示在社区口碑区。</p>');
+  });
+
+  // 回到顶部
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>420){toTop.classList.add('show');}else{toTop.classList.remove('show');}
+  },{passive:true});
+  toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+  // 数字滚动
+  var counted=false;
+  var stats=document.querySelectorAll('.stat b[data-count]');
+  function runCount(){
+    if(counted)return;
+    counted=true;
+    stats.forEach(function(el){
+      var target=parseInt(el.getAttribute('data-count'),10)||0;
+      var start=0,step=Math.max(1,Math.round(target/40));
+      var timer=setInterval(function(){
+        start+=step;
+        if(start>=target){start=target;clearInterval(timer);}
+        el.textContent=start+'+';
+      },28);
+    });
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){if(en.isIntersecting){runCount();io.disconnect();}});
+    },{threshold:.4});
+    var heroStat=document.querySelector('.stat-row');
+    if(heroStat)io.observe(heroStat);
+  }else{runCount();}
+})();
+</script>
+</body>
+</html>
